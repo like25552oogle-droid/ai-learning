@@ -1,27 +1,117 @@
-# 阶段 5：深度学习基础（6–10 周）
+# 阶段 5：深度学习基础与可调试的训练（6–10 周）
 
 ## 学习目标
-- 理解神经网络与反向传播原理
-- 掌握 CNN、RNN 基本结构
-- 熟练使用 PyTorch（推荐）或 TensorFlow
-- 能训练简单的图像和文本模型
 
-## 推荐学习顺序
-1. 感知机与多层神经网络
-2. 激活函数、损失函数、优化器
-3. 反向传播与梯度下降
-4. 卷积神经网络（CNN）
-5. 循环神经网络（RNN / LSTM）
-6. 用 PyTorch 实现完整训练流程
+- 理解神经网络、反向传播和自动微分的**计算图直觉**
+- 掌握 CNN、RNN / LSTM 的基本结构，知道它们各自适合什么数据、容易在哪里失效
+- **熟练使用 PyTorch：能写出显式的训练/验证循环，正确管理设备、模式和 `no_grad`**
+- 能训练图像和文本模型，并能从 loss 曲线和验证指标中诊断常见问题
+- **完成至少一个带 Gradio 本地 Demo 和推理成本估算的小项目**
 
-## 推荐 GitHub 教程
-- [karpathy/nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero) ⭐ 必学
-- [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners)
-- [ageron/handson-ml3](https://github.com/ageron/handson-ml3)
-- [fastai/fastbook](https://github.com/fastai/fastbook)
+> **本阶段的产出不是“跑通了一个 Notebook”，而是一个你能解释、能调试、能给别人演示的最小系统。** 一个用显式循环训练、带 loss 曲线分析、附 Gradio Demo 和延迟估算的小 CNN，比一个只调用高层 API、只报最终准确率的“大项目”更有工程说服力。
+
+---
+
+## 学习顺序
+
+### 第一块：从零实现，建立反向传播的直觉（约 2–3 周）
+
+1. **micrograd 路径**：跟随 Karpathy 从标量自动微分引擎开始，手写一个最小的 `Value` 类和反向传播，理解“梯度是沿着计算图反向累积的”
+2. **makemore 路径**：从 bigram 到 MLP，逐步加入 BatchNorm、手推反向传播，观察每一步的 loss 行为
+3. **用 PyTorch `autograd` 验证自己的手推梯度**：写一个简单函数，对比手动反向传播和 `torch.autograd` 的结果
+
+> 这一块的核心不是“看完视频”，而是**在不使用 PyTorch 自动微分的情况下，亲手写出一个能跑的反向传播**。如果时间紧张，至少完成 micrograd 部分。
+
+### 第二块：PyTorch 显式训练循环（约 2–3 周）
+
+4. 张量、`Dataset` / `DataLoader`、`nn.Module` 的基本用法
+5. **写显式训练循环，而不是依赖 `model.fit()` 式封装**：
+   - 设备放置（`model.to(device)`，数据也放到同一设备）
+   - `model.train()` / `model.eval()` 的切换，验证阶段用 `torch.no_grad()`
+   - 每个 epoch 后恢复 `model.train()`，避免验证模式“泄漏”到训练中
+6. **损失函数的契约**：`CrossEntropyLoss` 期望 logits，不要在它前面加 softmax；BatchNorm 的 running statistics 在验证模式下行为不同——这两点各自都足以产生“看起来在训练但指标不对”的 misleading 结果
+7. CNN 基础：卷积、池化、感受野的直觉，用一个小 CNN 在 MNIST / FashionMNIST 上跑通显式循环
+8. RNN / LSTM 基础：序列建模的直觉，知道梯度消失/爆炸为什么会发生
+
+**核心动作**：在本阶段所有 PyTorch 项目中，**强制写显式训练/验证循环**。可以借鉴高层 API 的思想，但不能把它当作黑箱跳过。
+
+### 第三块：诊断、可视化与部署意识（约 2–3 周）
+
+9. **loss 曲线诊断**：训练 loss 下降但验证 loss 上升 = 过拟合；两者都不降 = 学习率/架构/数据管道有问题；验证指标在某个 epoch 后突然跳变 = 检查 BatchNorm 模式或数据打乱
+10. 正则化与归一化：Dropout、BatchNorm、数据增强，每个都至少做一次**有/无对比实验**，而不是只“知道它们有用”
+11. **Gradio 本地 Demo**：把训练好的模型包装成一个可交互界面，哪怕只是上传图片 → 返回预测类别。Gradio 5.0 支持流式输出，2026 年的教程中通常用 `demo.launch()` 即可本地跑通[reference:4]
+12. **推理成本估算**：对至少一个模型记录训练时间、单张图片预测延迟、模型文件大小，并讨论在 CPU / 免费 Colab GPU 上是否可接受
+
+---
+
+## 推荐资源
+
+### 主线 A：从零实现（必做）
+
+- [ ] **⭐ [karpathy/nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero)** — 10 集、约 19.4 小时，路径为 micrograd → makemore（bigram → MLP → BN → 手推 BP → WaveNet）→ 从零写 GPT → GPT Tokenizer → 复现 GPT-2（124M）。**这是本阶段“理解反向传播和自回归模型”的核心资源**，2026 年 7 月仍有入库更新确认其活跃状态。注意：它覆盖的是预训练基础和 backprop 直觉，不覆盖数据工程、RLHF 或分布式训练，**不要期待它替你完成整个深度学习课程**[reference:6]。
+
+### 主线 B：框架熟练与结构化教材（选 1 个）
+
+- [ ] **⭐ [PyTorch 官方 “Learn the Basics”](https://pytorch.org/tutorials/beginner/basics/intro.html)** — 8–12 小时的官方入门，覆盖张量、DataLoader、autograd、优化器和 save/load。**在 micrograd 之后使用**，重点跟写显式训练/验证循环、设备放置和模式切换。
+- [ ] **⭐ [Dive into Deep Learning (d2l.ai)](https://d2l.ai/)** — 2026 年 11 月更新，免费在线交互式教材，支持 PyTorch 路径。Basics 章节 1–8 从张量、自动微分讲到 MLP、CNN 和序列模型，**数学推导与可运行代码在同一处**，适合作为“遇到概念卡住时回去查”的结构化参考，而不是从头读到尾[reference:8]。中文版在 `zh.d2l.ai`。
+
+### 补充 / 按需
+
+- [ ] **Stanford CS231n 课程笔记（选定章节）** — 计算图、初始化、正则化、学习/评估诊断，适合在你写显式循环时对照阅读，6–10 小时选读即可。
+- [ ] **fast.ai 前 4 课（自顶向下路线）** — 先训练一个图像模型、再拆解它背后做了什么；适合想先获得“能跑出结果”的正反馈再回头补原理的学习者。**注意 fastbook 仓库近 90 天无提交活动，维护状态不佳**，建议只把前 4 课作为补充，不要作为主线依赖。
+- [ ] **microsoft/AI-For-Beginners** — 12 周、24 课的免费课程，覆盖 CNN / RNN / GAN 等，2026 年 2 月仍有推送[reference:11]。定位偏“广度浏览”，适合在主线之外查漏，**不要用它替代 Karpathy 或 PyTorch 官方教程**。
+
+### 不建议作为本阶段主线的资源
+
+- ❌ **fastai/fastbook 作为主线**：仓库最后推送时间为 2024 年 8 月，近 90 天无提交活动，依赖版本与当前 PyTorch 2.x 生态的同步存在风险。可以作为“自顶向下”的补充阅读，但不应作为训练循环和调试纪律的主要来源。
+- ❌ **任何只展示 `model.fit()` 或高层封装、不让你写显式循环的教程**：它会让你在 loss 不降或指标异常时无从下手。
+
+---
 
 ## 本阶段检查清单
-- [ ] 能从零实现一个简单的神经网络
-- [ ] 用 CNN 完成 MNIST 或猫狗分类
-- [ ] 理解 Dropout、BatchNorm 的作用
-- [ ] 完成至少 2 个深度学习小项目
+
+### 从零实现与原理
+
+- [ ] 能在不看教程的情况下，用 NumPy / 纯 Python 写一个最小的标量自动微分引擎并跑通反向传播
+- [ ] 能解释“计算图上的梯度累积”是什么意思，并能用 PyTorch `autograd` 验证一个手推梯度
+- [ ] 能用自己的话解释 CNN 的卷积层在学什么，以及 RNN 为什么难以捕捉长距离依赖
+
+### PyTorch 工程纪律
+
+- [ ] 所有项目都写**显式训练/验证循环**，包含设备放置、`model.train()` / `model.eval()` 切换和 `torch.no_grad()`
+- [ ] 能解释“为什么 `CrossEntropyLoss` 前不应该加 softmax”，以及“验证模式下 BatchNorm 的 running statistics 为什么不能更新”
+- [ ] 至少完成一次有/无 Dropout 或 BatchNorm 的对比实验，并用 loss 曲线说明差异
+- [ ] 能从一条异常的 loss 曲线出发，列出至少 3 个可能原因并逐一排查
+
+### 部署与成本
+
+- [ ] 用 Gradio 为至少一个训练好的模型做了本地可交互 Demo，`demo.launch()` 能跑通
+- [ ] 对至少一个模型记录了训练时间、单样本预测延迟、模型大小，并讨论部署可行性
+- [ ] README 中写明“这个模型在什么设备上训练/推理、延迟大概多少、如果换 CPU 会怎样”
+
+---
+
+## 建议练习
+
+### 必做（本阶段核心产出）
+
+- [ ] **micrograd 复现 + 验证**：跟随 Karpathy 写出标量 autograd 引擎，然后用 PyTorch 对同一组函数做梯度验证。产出：一个能跑通、带注释的 Notebook。
+- [ ] **显式循环 CNN 项目（MNIST 或猫狗分类）**：**禁止使用高层 `fit` 封装**，必须手写训练/验证循环、设备管理和模式切换。产出：Notebook + loss 曲线 + 简短诊断（训练是否过拟合、验证指标是否可信）。
+- [ ] **Gradio Demo + 成本估算**：把上面的 CNN 包装成 Gradio 界面，并记录 CPU / GPU 下的单张预测延迟。产出：可运行的 `app.py` + README 中的延迟对比。
+
+### 选做
+
+- [ ] 用同一个 CNN 对比“正确使用 BatchNorm”和“在验证时忘记 `eval()`”两种情况下的指标差异，把差异写进 README 作为警示。
+- [ ] 用 LSTM 做一次情感分析，记录训练过程中梯度范数的变化，观察是否出现梯度消失/爆炸的迹象。
+
+> **判断是否可以进入下一阶段**：不要求你刷完所有架构。只要能写出可解释的显式训练循环、能从 loss 曲线诊断至少一种常见问题、有一个带 Gradio Demo 和成本估算的可运行小项目，就可以继续。**能调试一个简单模型，比跑通十个复杂模型更有价值。**
+
+---
+
+## 常见误区
+
+- **只看 Karpathy 视频，不自己写代码**：他的价值在于“从零构建”的过程，跳过手写等于只看了一场高质量的科普。
+- **依赖高层 API，跳过显式循环**：当 loss 不降、验证指标异常或 GPU 内存爆炸时，没有显式循环就无从定位。
+- **验证时忘记 `model.eval()` 或 `torch.no_grad()`**：BatchNorm 和 Dropout 在训练/推理模式下的行为不同，忘记切换会得到系统性偏置的评估结果。
+- **在 `CrossEntropyLoss` 前加 softmax**：PyTorch 的 `CrossEntropyLoss` 内部已经包含 log-softmax，重复加会导致梯度被“压扁”。
+- **把 Gradio Demo 和成本估算留到阶段 7**：在阶段 5 就做一次，能让你在后续选择模型和架构时天然带着“部署可行性”的视角。
