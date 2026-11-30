@@ -7,8 +7,11 @@
 - **掌握 pandas 的基础操作：读取、筛选、缺失值处理、分组聚合**
 - **了解 SQL 的核心概念，能用 SELECT / WHERE / JOIN / GROUP BY 做基础查询**
 - 熟悉 Jupyter Notebook / Google Colab 的使用
+- **对 AI 工具有基本的批判性认知：知道模型会幻觉、有隐私边界、不是所有任务都适合用 AI**
 
 > **为什么把数据素养放进阶段 1**：AI 任务中大量时间花在“把数据弄对”上。先碰真实数据，能让你在学习语法时始终有“这东西有什么用”的感知，而不是在抽象练习中消耗动力。
+>
+> **为什么把 AI 素养放进阶段 1**：你会很快开始用 AI 工具辅助学习。早一点知道“模型输出不是事实”，比晚一点被误导更划算。
 
 ---
 
@@ -29,12 +32,20 @@
 
 ### 第二部分：数据素养初步（约 1–2 周，可与第一部分后半段穿插）
 
-9. **pandas 核心**：`DataFrame` 与 `Series`、`read_csv`、`head()`、筛选、`value_counts()`、`groupby`、`fillna` / `dropna`[reference:3]
-10. **向量化思维**：理解“用 pandas 操作列”比“写 for 循环逐行处理”快 10–100 倍，先刻意避免 for 循环处理表格[reference:4]
-11. **SQL 基础概念**：表、行、列、主键；`SELECT`、`WHERE`、`ORDER BY`、`GROUP BY`、基础 `JOIN`。不需要深入性能优化，目标是“能看懂一条查询在问什么”[reference:5]
+9. **pandas 核心**：`DataFrame` 与 `Series`、`read_csv`、`head()`、筛选、`value_counts()`、`groupby`、`fillna` / `dropna`
+10. **向量化思维**：理解“用 pandas 操作列”比“写 for 循环逐行处理”快 10–100 倍，先刻意避免 for 循环处理表格
+11. **SQL 基础概念**：表、行、列、主键；`SELECT`、`WHERE`、`ORDER BY`、`GROUP BY`、基础 `JOIN`。不需要深入性能优化，目标是“能看懂一条查询在问什么”
 12. **数据质量意识**：缺失值、重复值、类型错误、异常值——知道它们为什么会让后续模型出问题
 
-> SQL 基础（SELECT / WHERE / JOIN / GROUP BY）通常 2–4 周可达到“能写基础查询”的水平，但本阶段只要求“概念 + 简单练习”，深度在阶段 3 或后续补强即可[reference:6]。
+> SQL 基础（SELECT / WHERE / JOIN / GROUP BY）通常 2–4 周可达到“能写基础查询”的水平，但本阶段只要求“概念 + 简单练习”，深度在阶段 3 或后续补强即可。
+
+### 第三部分：AI 素养初步（约 0.5 周，可与前两部分穿插，不单独占大块时间）
+
+13. **模型输出不是事实**：用一个你亲身遇到的例子说明 AI 工具在哪里出错（幻觉、答非所问、过时信息），并写 3 行反思
+14. **隐私边界**：列出至少两类“不应该直接粘贴到在线 AI 工具”的数据（如身份证号、未公开的内部文档、他人隐私）
+15. **能力边界**：知道 AI 擅长什么（草稿、解释、代码片段）、不擅长什么（精确计算、实时事实、需要责任承担的决定）
+
+> 这一块不需要考试，也不要求读论文。**目标只是让你在后续学习中带着“验证”的习惯使用 AI 工具**，而不是把模型输出当答案。
 
 ---
 
@@ -44,19 +55,25 @@
 
 - [ ] **Python 官方教程（中文版）** — 最准确、不过时，适合查语法
 - [ ] **Google's Python Class** — 免费、短小，适合快速过一遍基础
-- [ ] [mayank953/python-ai-crash-course](https://github.com/mayank953/python-ai-crash-course) — 2026 年更新，包含 notebook、练习和 AI 词汇入门，适合“边学 Python 边建立 AI 语境”[reference:7]
-- [ ] [42-AI/bootcamp_python](https://github.com/42-AI/bootcamp_python) — 面向 ML 的 5 天 Python bootcamp，结构紧凑；**注意该仓库更新不频繁，可作为补充而非主线**[reference:8]
+- [ ] [mayank953/python-ai-crash-course](https://github.com/mayank953/python-ai-crash-course) — 2026 年更新，包含 notebook、练习和 AI 词汇入门，适合“边学 Python 边建立 AI 语境”
+- [ ] [42-AI/bootcamp_python](https://github.com/42-AI/bootcamp_python) — 面向 ML 的 5 天 Python bootcamp，结构紧凑；**注意该仓库更新不频繁，可作为补充而非主线**
 
 ### pandas
 
 - [ ] **pandas 官方 “10 minutes to pandas”** — 最短路径跑通核心操作
-- [ ] [阿里云 Pandas 入门指南（2026）](https://developer.aliyun.com/article/1709681) — 中文，覆盖 Series / DataFrame、缺失值、分组聚合，示例可直接跑[reference:9]
+- [ ] [阿里云 Pandas 入门指南（2026）](https://developer.aliyun.com/article/1709681) — 中文，覆盖 Series / DataFrame、缺失值、分组聚合，示例可直接跑
 - [ ] **Kaggle Learn: Pandas** — 交互式、免费，适合在浏览器里边学边练
 
 ### SQL
 
-- [ ] **[SQLBolt](https://sqlbolt.com/)** — 无需安装，浏览器交互式学习 SELECT、WHERE、JOIN、GROUP BY，是零基础最经典的起步资源[reference:10]
-- [ ] **Mode SQL Tutorial** — 在更真实的数据上练习分析型查询，适合 SQLBolt 之后衔接[reference:11]
+- [ ] **[SQLBolt](https://sqlbolt.com/)** — 无需安装，浏览器交互式学习 SELECT、WHERE、JOIN、GROUP BY，是零基础最经典的起步资源
+- [ ] **Mode SQL Tutorial** — 在更真实的数据上练习分析型查询，适合 SQLBolt 之后衔接
+
+### AI 素养（轻量阅读，不要求通读）
+
+- [ ] **模型卡（Model Card）**：任选一个 Hugging Face 模型页，读它的“局限”和“偏见”部分
+- [ ] **一篇关于幻觉的科普文章**：理解“模型生成的是概率上合理的文本，不是经过验证的事实”
+- [ ] 不需要专门课程；**在日常生活中刻意验证一次 AI 输出**就是最好的练习
 
 > **资源使用原则**：Python 基础选 1 个主线，pandas 选 1 个，SQL 选 1 个。不要同时打开三个教程。
 
@@ -78,6 +95,12 @@
 - [ ] 能对一份数据做基础清洗（处理缺失值、去重、修正类型）
 - [ ] 能写出包含 `SELECT`、`WHERE`、`GROUP BY`、基础 `JOIN` 的查询，并解释每条子句的作用
 
+### AI 素养
+
+- [ ] 能举一个 AI 工具出错的具体例子，并说明你如何发现
+- [ ] 能说出至少两条“不应该直接交给在线 AI 工具”的数据类型
+- [ ] 能用自己的话解释“模型输出不是事实”是什么意思
+
 ### 综合
 
 - [ ] 完成至少 1 个带真实数据的小项目，并写一份简短 README
@@ -96,6 +119,7 @@
 
 - [ ] 用 SQLBolt 或 SQLite 对一个简单数据库做查询练习，把结果用 pandas 读出来对照
 - [ ] 记录一次“我清洗数据时踩的坑”：某个缺失值或异常值如果不处理，会导致什么错误结论
+- [ ] **记录一次“我差点相信了 AI 的错误输出”的经历**，写 3 行反思：它错在哪、我是怎么发现的、下次怎么避免
 
 > 推荐把“CSV 数据分析小项目”作为本阶段的**核心产出**。它同时覆盖 Python、pandas 和“结果解释”，比单纯做计算器更贴近 AI 学习路线的实际需求。
 
@@ -108,3 +132,4 @@
 - 把 pandas 当成“另一个 Python 库”来背 API，不理解向量化操作的意义
 - 觉得 SQL “以后再学”——实际上基础 SQL 的投入产出比很高，早学早受益
 - 收藏多个教程同时看，每个都停在第一章
+- **把 AI 生成的代码或解释直接当成正确答案**，不运行、不验证
