@@ -1,26 +1,120 @@
-# 阶段 3：数据科学基础工具（3–5 周）
+# 阶段 3：数据科学基础工具与探索性分析（3–5 周）
 
 ## 学习目标
-- 熟练使用 NumPy 进行数值计算
-- 熟练使用 Pandas 进行数据清洗与分析
-- 掌握 Matplotlib / Seaborn 数据可视化
-- 能独立完成数据探索性分析（EDA）
 
-## 推荐学习顺序
-1. NumPy 数组创建、索引、广播、常用函数
-2. Pandas Series 与 DataFrame 操作
-3. 数据清洗（缺失值、重复值、异常值）
-4. 数据合并、分组聚合、透视表
-5. Matplotlib 基础绘图
-6. Seaborn 高级可视化
+- 熟练使用 NumPy 进行数组操作和数值计算
+- **能用 Pandas 独立完成“读取 → 清洗 → 转换 → 聚合”的完整数据管道**
+- 掌握 Matplotlib / Seaborn 的核心图表类型，能画出**有洞察**的可视化
+- 能独立完成一次规范的探索性数据分析（EDA），并**在 EDA 之前先拆分数据，避免信息泄漏**
+- 理解“数据质量如何直接影响后续模型表现”
 
-## 推荐 GitHub 教程
-- [ageron/handson-ml3](https://github.com/ageron/handson-ml3)
-- [tirthajyoti/Machine-Learning-with-Python](https://github.com/tirthajyoti/Machine-Learning-with-Python)
-- [armankhondker/awesome-ai-ml-resources](https://github.com/armankhondker/awesome-ai-ml-resources)
+> **本阶段的产出不是“画了几张图”，而是一份能回答具体问题的 EDA 报告**。EDA 的价值在于**发现数据中的问题**（缺失模式、异常值、泄漏特征、分布偏移），而不是把每列都画一遍直方图。
+
+---
+
+## 学习顺序
+
+### 第一块：NumPy 基础（约 0.5–1 周）
+
+1. 数组创建、`shape` / `dtype`、索引与切片、布尔索引
+2. **广播机制**：理解不同形状数组之间的运算规则，并用小例子验证
+3. 常用函数：`np.mean` / `np.std` / `np.where` / `np.clip`，以及向量化为什么比 for 循环快
+
+### 第二块：Pandas 数据管道（约 1.5–2 周）
+
+4. `Series` 与 `DataFrame` 的基本操作：选择、筛选、赋值、排序
+5. **数据清洗**：缺失值（`isna` / `fillna` / `dropna`）、重复值、类型转换、字符串处理
+6. **数据合并与重塑**：`merge` / `concat` / `pivot_table` / `melt`
+7. **分组聚合**：`groupby` + `agg`，这是从“看数据”到“回答问题”的关键一步
+8. **方法链**：用 `.pipe` 和链式调用写出可读的数据管道，而不是几十行零散赋值
+
+### 第三块：可视化与 EDA（约 1–1.5 周）
+
+9. Matplotlib 基础：`plot` / `scatter` / `hist` / `boxplot`，理解 `fig` 与 `ax` 的关系
+10. Seaborn 高级图表：`heatmap`（相关性）、`pairplot`、`violinplot`，知道每种图**用来回答什么问题**
+11. **EDA 规范流程**：
+    - **先拆分训练集/测试集（或至少留出 hold-out）**，所有探索性统计和可视化只在训练集上进行
+    - 检查缺失模式、异常值、重复键、分布形状
+    - **泄漏扫描**：有没有特征在预测时不可得？有没有特征“过于完美地”区分目标？[reference:4]
+    - 记录每一步发现，形成“数据问题清单”
+12. 从 EDA 到结论：把图表转化为**可验证的陈述**，而不是“看起来有关系”
+
+> **为什么 EDA 之前要先拆分**：如果在全量数据上做 EDA，你会看到测试集的分布、异常值和缺失情况，后续的清洗策略和特征选择会被测试集信息“污染”，导致评估结果偏乐观。正确做法是：拆分 → 只在训练集上 EDA → 把同一套变换应用到测试集，不再回头看测试集的分布。
+
+---
+
+## 推荐资源
+
+### 主线（选 1 个作为 Pandas 练习平台）
+
+- [ ] **⭐ [Kaggle Learn: Pandas](https://www.kaggle.com/learn/pandas)** — 2026 年仍在更新的交互式短课程，6 课覆盖创建、读写、索引、汇总、分组排序、数据类型与缺失值，直接在 Kaggle Notebook 里动手，**免费且不需要配置环境**，是最快建立 pandas 手感的路径[reference:6]。
+- [ ] **pandas 官方 “10 minutes to pandas”** — 最短的 API 速查，适合在 Kaggle 课程之后作为日常参考。
+
+### EDA 与数据质量
+
+- [ ] **⭐ [Beginner‘s Guide to Exploratory Data Analysis](https://sites.gatech.edu/)**（Georgia Tech，2026） — 按阶段组织 EDA 检查清单，包含**泄漏扫描**的具体 red flags（如“特征编码了未来信息”“时间戳晚于预测时间”），并强调“先处理类型/重复/泄漏，再看分布”的顺序[reference:7]。
+- [ ] **可视化作为泄漏检测器**：在训练集和测试集上分别画特征分布，如果某个特征在测试集上“完美分割”，先怀疑泄漏，而不是庆祝。
+
+### 补充教程（按需查阅，不要求通读）
+
+- [ ] **[tirthajyoti/Machine-Learning-with-Python](https://github.com/tirthajyoti/Machine-Learning-with-Python) 中的 Pandas/NumPy notebook 部分** — 包含 `Pandas_Operations.ipynb`、`Advanced Pandas Operations.ipynb`、`Matplotlib_Seaborn_basics.ipynb` 等专题笔记本，可以作为 pandas 进阶操作的代码参考[reference:9]。注意：仓库整体面向机器学习，环境基线较旧，**只取你需要的 notebook，不要按顺序通读**。
+- [ ] **pandas 官方文档 “Cookbook”** — 真实场景的配方式示例（合并、重塑、时间序列），遇到具体问题时查阅。
+
+### 不建议放在本阶段主线的资源
+
+- ❌ **[ageron/handson-ml3](https://github.com/ageron/handson-ml3)**：它是《Hands-On Machine Learning》第三版的配套代码，从第 3 章开始进入分类和模型训练，**核心定位是机器学习，不是数据科学工具**[reference:10]。其中的“End-to-End Project”章节可以在阶段 3 末尾作为预览，但不应作为本阶段主线。
+- ❌ **`armankhondker/awesome-ai-ml-resources`**：资源合集性质，缺乏阶段 3 所需的聚焦教程。
+
+### SQL 衔接
+
+如果你在阶段 1 已经接触过 SQLBolt，本阶段可以选做 **Kaggle Learn: Intro to SQL** 或 **Advanced SQL**，把“能从数据库取数”的能力巩固下来。数据分析中大量时间花在取数和合并上，SQL 的投入产出比很高[reference:11]。
+
+---
 
 ## 本阶段检查清单
-- [ ] 能用 Pandas 完成完整的数据清洗流程
-- [ ] 会画直方图、散点图、箱线图、热力图
-- [ ] 能对真实数据集做探索性分析并得出结论
-- [ ] 完成至少 1 个数据分析小项目
+
+### 工具能力
+
+- [ ] 能用 pandas 读取 CSV / Excel / JSON，并查看行列数、类型、缺失概况
+- [ ] 能独立完成一份数据的缺失值处理（至少两种策略，并说明选择理由）
+- [ ] 能用 `groupby` + `agg` 回答一个具体的业务问题
+- [ ] 能用 `merge` 合并两张表，并检查合并前后的行数变化
+- [ ] 能用 Matplotlib / Seaborn 画出直方图、散点图、箱线图、热力图，并**解释每张图在回答什么问题**
+
+### EDA 与工程意识
+
+- [ ] **在 EDA 之前先拆分训练集/测试集**，并只在训练集上做探索
+- [ ] 能识别至少一种潜在的数据泄漏场景（时间泄漏、目标泄漏、重复样本）
+- [ ] 能写出一份 EDA 报告，包含“数据问题清单”和“每个问题的处理方式”
+- [ ] 能用自己的话解释：“为什么在测试集上做 EDA 是不好的？”
+
+### 综合产出
+
+- [ ] 完成 1 个完整的 EDA 项目，Notebook 中包含：问题定义 → 数据拆分 → 清洗 → 可视化 → 结论与局限性
+- [ ] README 中写明“这份数据有哪些坑、我是怎么发现的、如果换一份数据我会怎么改流程”
+
+---
+
+## 建议练习
+
+### 必做（本阶段核心产出）
+
+- [ ] **规范 EDA 项目**：选一份真实数据集（如 Kaggle 上的公开数据），**先做 train/test split**，然后只在训练集上完成清洗、可视化和结论，最后把同一套预处理应用到测试集。产出包括 Notebook + 简短报告。
+- [ ] **泄漏扫描练习**：在 EDA 项目中专门用一节检查“有没有特征在预测时不可得”，并记录你的判断依据。
+
+### 选做
+
+- [ ] 对同一份数据做两份清洗方案（保守 vs 激进），比较对后续简单模型 baseline 的影响
+- [ ] 用 `pandas-profiling` / `ydata-profiling` 生成一份自动 EDA 报告，然后**手动找出它遗漏的问题**
+
+> **判断是否可以进入下一阶段**：不要求你把所有可视化类型都画一遍。只要能独立完成一次“先拆分、后探索、有结论、有局限性”的 EDA，并能解释数据泄漏是什么，就可以继续。
+
+---
+
+## 常见误区
+
+- **先在全量数据上做 EDA，再拆分**：这是阶段 3 最隐蔽的错误，会导致后续模型评估不可信。
+- **把 EDA 做成“每列画一张图”**：EDA 的目标是发现问题，不是完成图表数量。
+- **看到“完美特征”就高兴**：一个特征在 EDA 中与目标几乎完全相关，先怀疑泄漏，再考虑它是不是真的可用。
+- **只清洗训练集，忘了把变换应用到测试集**：所有在训练集上拟合的清洗参数（均值、中位数、分位数）必须原样应用到测试集。
+- **把 `ageron/handson-ml3` 当数据科学教程从头读**：它从第 3 章就进入机器学习，阶段 3 读它会过早陷入模型细节。
