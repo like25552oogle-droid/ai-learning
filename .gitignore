@@ -1,4 +1,14 @@
-# Python
+# ===== 密钥与环境变量（最重要，防止误传 API key）=====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.*
+credentials.*
+config.local.*
+
+# ===== Python =====
 __pycache__/
 *.py[cod]
 *$py.class
@@ -10,11 +20,14 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Jupyter Notebook
-.ipynb_checkpoints
+# ===== Jupyter Notebook =====
+.ipynb_checkpoints/
 
-# 数据与模型（避免上传大文件）
+# ===== 数据与模型（避免上传大文件）=====
 *.csv
 *.tsv
 *.xlsx
@@ -26,6 +39,8 @@ venv.bak/
 *.onnx
 *.bin
 *.safetensors
+*.sqlite
+*.db
 data/
 datasets/
 models/
@@ -34,18 +49,22 @@ runs/
 logs/
 wandb/
 
-# 系统文件
+# 如需保留示例小数据，取消下面注释并按需修改路径
+# !examples/**/*.csv
+# !data/sample_*.csv
+
+# ===== 系统文件 =====
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
 
-# IDE
+# ===== IDE =====
 .vscode/
 .idea/
 *.sublime-project
 *.sublime-workspace
 
-# 其他
+# ===== 其他 =====
 *.log
 .cache/
