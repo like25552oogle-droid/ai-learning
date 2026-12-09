@@ -161,7 +161,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | MLOps Zoomcamp | 课程 | https://github.com/DataTalksClub/mlops-zoomcamp | 英 | 免费 | 笔记本 + 云免费额度 | 6–8 周，每周 6–8h | 仓库无 license 文件，材料许可不明（只学不复制） | 2026-12 | 选读部署与监控模块；2026-12 仍活跃 |
 | Made-With-ML | 仓库 | https://github.com/GokuMohandas/Made-With-ML | 英 | 免费 | CPU 可读，跑通需 GPU/云 | 选读 10–15h | MIT | 2026-12 | 读目录、测试、CI、监控设计；更新慢非停更 |
-| vLLM 文档 | 文档 | https://docs.vllm.ai/ | 英 | 免费 | GPU（≥16GB 显存较稳） | 4–6h | Apache-2.0 | 2026-12 | 长期在线；跑 OpenAI 兼容 server 做吞吐对比 |
+| vLLM 文档 | 文档 | https://docs.vllm.ai/en/stable/ | 英 | 免费 | GPU（≥16GB 显存较稳） | 4–6h | Apache-2.0 | 2026-12 | 长期在线；跑 OpenAI 兼容 server 做吞吐对比 |
 | SGLang 文档 | 文档 | https://docs.sglang.ai/ | 英 | 免费 | GPU | 3–5h | Apache-2.0 | 2026-12 | 长期在线；选做，结构化生成/前缀缓存 |
 | AWQ | 仓库 | https://github.com/mit-han-lab/llm-awq | 英 | 免费 | 读无需 GPU，跑需 GPU | 2–3h | MIT | 2026-12 | 长期在线；理解 4-bit 权重量化的取舍 |
 | learn-ai-engineering | 清单 | https://github.com/ashishps1/learn-ai-engineering | 英 | 免费 | 无 | 1–2h 浏览 | GPL-3.0 | 2026-12 | 只当索引，不当课程；最后推送 2026-02 |
