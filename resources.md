@@ -108,7 +108,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | mlops-zoomcamp | 课程 | https://github.com/DataTalksClub/mlops-zoomcamp | 英 | 免费 | CPU | 10 周 | **无 license 文件** | 2026-12 | 阶段 7 主线；材料别商用 |
 | Made-With-ML | 课程 | https://github.com/GokuMohandas/Made-With-ML | 英 | 免费 | CPU/GPU | 30h | MIT | 2026-12（2026-03 更新） | 参考；更新慢但可用 |
-| vLLM | 文档 | https://docs.vllm.ai/ | 英 | 免费 | GPU | 6h | Apache-2.0 | 2026-12* | 推理服务 |
+| vLLM | 文档 | https://docs.vllm.ai/en/stable/ | 英 | 免费 | GPU | 6h | Apache-2.0 | 2026-12* | 推理服务 |
 | SGLang | 文档 | https://github.com/sgl-project/sglang | 英 | 免费 | GPU | 6h | Apache-2.0 | 2026-12* | 推理服务（高吞吐） |
 | AutoAWQ / AutoGPTQ | 工具 | https://github.com/casper-hansen/AutoAWQ | 英 | 免费 | GPU | 3h | Apache-2.0 | 2026-12* | 量化对比 |
 
@@ -129,7 +129,7 @@
 |---|---|
 | Google's Python Class | 2011 年代材料，可用性未确认，与“12 个月”规则冲突 |
 | 阿里云《Pandas 入门指南》 | 含硬错误：称 `df.mean()` 遇 NaN 返回 NaN（pandas 默认 `skipna=True`）；`fillna(0).mean()` 会拉低均值 |
-| `https://sites.gatech.edu/` 作为 EDA 指南 | 该 URL 是学校门户，不是文章 |
+| “Georgia Tech EDA 指南”（指向学校门户首页） | 该页是站点门户，不是文章；EDA 材料改用 Kaggle Learn Data Cleaning / Data Visualization |
 | mohd-faizy/Advanced-RAG-Systems | 3★，2026-05 后停更，不能当课程 |
 | “DeEval” | 正确写法是 **DeepEval** |
 | “约 60 种指标” | 官方口径是 **50+** |
