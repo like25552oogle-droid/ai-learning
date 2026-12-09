@@ -8,7 +8,7 @@
 
 1. **每个技能只开一条主线**：Python 走官方教程中文版，pandas 走官方 "10 minutes to pandas"，SQL 走 SQLBolt。练习站只留 Kaggle Learn 一个，其余资源进"字典区"，报错时再查。
 2. **每天碰一次真实数据**：每学一个语法点，当天用 10–20 行代码处理一份真实 CSV（10 行也算）。不要"先学完语法再碰数据"。
-3. **周节奏照 [README](../README.md) 第 2 节**：周一写 3 条验收标准，周五把代码整理成可重跑脚本 + README，周日写 3 行复盘。
+3. **周节奏照 [README](../../README.md) 第 2 节**：周一写 3 条验收标准，周五把代码整理成可重跑脚本 + README，周日写 3 行复盘。
 4. **卡住 90 分钟就记下跳过**：把问题和试过的两条路写进 `notes/`，周日统一查；不要用一天证明自己不行。
 5. **块之间不跳序**：3.3 清洗的就是 3.2 导出的 CSV，3.4 用同一份数据建库；3.5 可穿插在任意一周。后面的 [阶段 2](./02-math.md) 只补数学直觉，不再重复这里的语法与 pandas。
 
@@ -91,7 +91,7 @@
 - **P1-2 脏 CSV 清洗与报表**：五步 pandas 管线，输出 `report.csv` 与 3 条带数字的结论。
 - **P1-3 SQLite 三表查询（选做）**：三表 + `JOIN` + `read_sql` 对照，把 3.4 的查询整理成可交付仓库。
 
-项目卡（工时、验收数字、常见坑）见 [projects.md](../projects.md)。
+项目卡（工时、验收数字、常见坑）见 [projects.md](../../projects.md)。
 
 ## 6. 检查清单
 
@@ -115,16 +115,16 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-|---|---|---|---|---|---|---|---|---|---|
-| Python 官方教程（中文版） | 文档 | https://docs.python.org/zh-cn/3/tutorial/ | 中文 | 免费 | 无 | 10–12h | PSF 许可 | 2026-12 | 主线，读第 3–9 章，其余当字典 |
-| Kaggle Learn Python | 交互课 | https://www.kaggle.com/learn/python | 英文 | 免费（需账号） | 无 | 5–7h | Kaggle 条款 | 2026-12 | 练习，按顺序做前 5 个 lesson |
-| pandas "10 minutes to pandas" | 文档 | https://pandas.pydata.org/docs/user_guide/10min.html | 英文 | 免费 | 无 | 2–3h | BSD-3-Clause | 2026-12 | 主线，只读前四节 |
-| SQLBolt | 交互课 | https://sqlbolt.com/ | 英文 | 免费（无需登录） | 无 | 6–8h | 未标注 | 2026-12 | SQL 主线，1–16 课必做 |
-| 42-AI/bootcamp_python | 题库（不是课程） | https://github.com/42-AI/bootcamp_python | 英文 | 免费 | 无 | 按需 | NOASSERTION | 2026-12 | 2025-02 停更、TeX 源文件，当题做 |
-| mayank953/python-ai-crash-course | 题库（不是课程） | https://github.com/mayank953/python-ai-crash-course | 英文 | 免费 | 无 | 按需 | 未标注 | 2026-12 | 38 星小仓库，挑 notebook 练手 |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| Python 官方教程（中文版） | 文档 | https://docs.python.org/zh-cn/3/tutorial/ | 10–12h | 主线，读第 3–9 章，其余当字典 |
+| Kaggle Learn Python | 交互课 | https://www.kaggle.com/learn/python | 5–7h | 练习，按顺序做前 5 个 lesson |
+| pandas "10 minutes to pandas" | 文档 | https://pandas.pydata.org/docs/user_guide/10min.html | 2–3h | 主线，只读前四节 |
+| SQLBolt | 交互课 | https://sqlbolt.com/ | 6–8h | SQL 主线，1–16 课必做 |
+| 42-AI/bootcamp_python | 题库（不是课程） | https://github.com/42-AI/bootcamp_python | 按需 | 2025-02 停更、TeX 源文件，当题做 |
+| mayank953/python-ai-crash-course | 题库（不是课程） | https://github.com/mayank953/python-ai-crash-course | 按需 | 38 星小仓库，挑 notebook 练手 |
 
-完整资源卡与核验规则见 [resources.md](../resources.md)。
+完整资源卡与核验规则见 [resources.md](../reference/resources.md)。
 
 **本阶段不推荐**：
 - Google's Python Class：2011 年前后的静态材料，与"资源要新"的标准冲突，且本轮未确认可用。

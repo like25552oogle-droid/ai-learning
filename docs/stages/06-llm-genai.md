@@ -10,7 +10,8 @@
 2. **一条主线**：Transformer 走 `LLMs-from-scratch`；RAG 与评估走 `llm-zoomcamp` 的 M1、M2、M4。M3 是 Kestra 的工作流编排，按需看，不是多 Agent 课。
 3. **评估先行**：先写评估集再写功能；没有评估集的 RAG 或 Agent 不算完成，只能算 demo。
 4. **预算与权限**：API 先充 $5、设日上限 $1；凡是能调工具、能写文件的 Agent，先定权限边界再谈能力。
-5. **周节奏**：按 [README](../README.md) 的"每周怎么过"执行；状态只写 `progress.md`。
+5. **周节奏**：按 [README](../../README.md) 的"每周怎么过"执行；状态只写 `progress.md`。
+6. **6B 怎么选**：有 ≥16GB 显存、且要改变模型行为（领域语气/格式/术语）→ 6B-B；无 GPU 或岗位偏应用/工具 → 6B-A；拿不准先 6B-A。升级信号只看验收：Agent 任务完成率 ≥ 70% 且失败可归因，或微调同题对比有提升且通用能力下降 ≤ 3pp——过线就停，继续加工具/加数据收益递减。
 
 ## 1. 学习目标（能验证）
 
@@ -107,7 +108,7 @@
 - **P6-5（选做，6B 之后）**：多模态 API 评测：用 Qwen-VL 或 LLaVA 跑图像描述与视觉问答，写 5 行工程链路差异。
 - **P5-3（选做，加深）**：`nn-zero-to-hero` 后三集的 GPT-2 124M 复现，放在 6A 之后做。
 
-项目卡见 [projects.md](../projects.md)；本阶段用到的资源汇总在 [resources.md](../resources.md)。
+项目卡见 [projects.md](../../projects.md)；本阶段用到的资源汇总在 [resources.md](../reference/resources.md)。
 
 ## 6. 检查清单
 
@@ -131,14 +132,14 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-|---|---|---|---|---|---|---|---|---|---|
-| rasbt/LLMs-from-scratch | 教材+代码 | [链接](https://github.com/rasbt/LLMs-from-scratch) | 英 | 免费 | GPU 可选 | 核心章节 30–40h | Apache-2.0 | 2026-12 | 主线 3.1（2026-12 活跃，约 110k stars） |
-| DataTalksClub/llm-zoomcamp | 课程 | [链接](https://github.com/DataTalksClub/llm-zoomcamp) | 英 | API $1–5 | 无需 GPU | 10 周课程，选做约 25h | 未声明 | 2026-12 | 主线 3.2–3.3（M1/M2/M4；证书只给直播班） |
-| microsoft/ai-agents-for-beginners | 课程 | [链接](https://github.com/microsoft/ai-agents-for-beginners) | 多语 | 免费 | 无需 GPU | 18 课，选读约 12h | MIT | 2026-12 | 6B-A 补充（AutoGen、Semantic Kernel、Foundry） |
-| NirDiamant/RAG_Techniques | notebook 合集 | [链接](https://github.com/NirDiamant/RAG_Techniques) | 英 | 免费 | 无需 GPU | 数十个 notebook，按需查阅 | NOASSERTION | 2026-12 | 3.2 技术查阅 |
-| MCP 官方文档 | 文档 | [链接](https://modelcontextprotocol.io/) | 英 | 免费 | 无需 GPU | 2–4h | 见站点 | 2026-12 | 3.4 最小 server |
-| mlabonne/llm-course | 路线图 | [链接](https://github.com/mlabonne/llm-course) | 英 | 免费 | 无 | 1–2h 浏览 | MIT | 2026-12 | 方向索引（2026-02 更新） |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| rasbt/LLMs-from-scratch | 教材+代码 | [链接](https://github.com/rasbt/LLMs-from-scratch) | 核心章节 30–40h | 主线 3.1（2026-12 活跃，约 110k stars） |
+| DataTalksClub/llm-zoomcamp | 课程 | [链接](https://github.com/DataTalksClub/llm-zoomcamp) | 10 周课程，选做约 25h | 主线 3.2–3.3（M1/M2/M4；证书只给直播班） |
+| microsoft/ai-agents-for-beginners | 课程 | [链接](https://github.com/microsoft/ai-agents-for-beginners) | 18 课，选读约 12h | 6B-A 补充（AutoGen、Semantic Kernel、Foundry） |
+| NirDiamant/RAG_Techniques | notebook 合集 | [链接](https://github.com/NirDiamant/RAG_Techniques) | 数十个 notebook，按需查阅 | 3.2 技术查阅 |
+| MCP 官方文档 | 文档 | [链接](https://modelcontextprotocol.io/) | 2–4h | 3.4 最小 server |
+| mlabonne/llm-course | 路线图 | [链接](https://github.com/mlabonne/llm-course) | 1–2h 浏览 | 方向索引（2026-02 更新） |
 
 **中文补充**：Datawhale `diy-llm`（无 license，示例可读，勿直接商用）与 `microsoft/generative-ai-for-beginners`（广度浏览，不替代 3.1 的从零实现）。
 

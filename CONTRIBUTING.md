@@ -12,7 +12,7 @@
 
 ## 资源卡（必填字段）
 
-新增或修改任何资源，必须在 `resources.md` 的表格里写全 10 列：
+新增或修改任何资源，必须在 `docs/reference/resources.md` 的表格里写全 10 列：
 
 ```
 名称 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法
@@ -42,6 +42,7 @@
 3. PR 标题：`fix: 修正 XX 日期` / `feat: 新增 XX 资源` / `docs: 调整阶段 4 结构`。
 4. PR 描述里贴：改动点、核验证据（截图或链接）、影响范围。
 5. 合并前检查：坏链 0、资源卡字段齐全、阶段时长与 README 总表一致。
+   阶段表只写“资源/类型/链接/工作量/用法”，语言、费用、硬件、许可、核验一律以 `docs/reference/resources.md` 为准；新资源必须同时登记主表（CI 用 `--strict-resources` 强制）。
 
 ## 内容规则
 
@@ -54,9 +55,16 @@
 ## 本地检查
 
 ```bash
-python scripts/check_links.py            # 检查所有 .md 中的链接
-python scripts/check_links.py --offline  # 只做格式检查（无网络时）
+python scripts/check_links.py                    # 外链 + 本地链接 + 资源表登记
+python scripts/check_links.py --offline          # 只查本地链接与资源表（无网络时）
+python scripts/check_links.py --strict-resources # 阶段表资源未登记主表即失败（CI 用）
 ```
+
+脚本检查三件事：
+
+1. 外链可达（404 失败；403/429 与已知反爬站点降级为警告）。
+2. 本地相对链接指向的文件存在。
+3. 阶段表里的每个资源都能在 `docs/reference/resources.md` 主表找到（同站点深链视为同一资源）；默认只报警告，`--strict-resources` 下判为失败。若阶段表仍写“核验”列，其月份必须与主表一致。
 
 ## 行为准则
 

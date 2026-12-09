@@ -31,7 +31,7 @@
 
 | 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
 |---|---|---|---|---|---|---|---|---|---|
-| 3Blue1Brown 线代 / 微积分 | 课程 | https://www.3blue1brown.com/topics/linear-algebra | 英（中字） | 免费 | — | 8h | 见站 | 2026-12* | 建立直觉，不替代推导 |
+| 3Blue1Brown 线代 / 微积分 | 课程 | [线代](https://www.3blue1brown.com/topics/linear-algebra)；[微积分](https://www.3blue1brown.com/topics/calculus) | 英（中字） | 免费 | — | 8h | 见站 | 2026-12* | 建立直觉，不替代推导 |
 | Mathematics for Machine Learning | 书 | https://mml-book.github.io/ | 英 | 免费 PDF | — | 20–30h | 见书 | 2026-12* | 查阅，不从头读到尾 |
 | Interactive Linear Algebra | 书 | https://textbooks.math.gatech.edu/ila/ | 英 | 免费在线 | — | 10h | 见站 | 2026-12* | 线代补课 |
 | dair-ai/Mathematics-for-ML | 清单 | https://github.com/dair-ai/Mathematics-for-ML | 英 | 免费 | — | 2h | 见仓库 | 2026-12 | 查漏 |
@@ -50,6 +50,12 @@
 | Kaggle Learn: Pandas | 课程 | https://www.kaggle.com/learn/pandas | 英 | 免费（需账号） | — | 4h | 平台条款 | 2026-12 | 练习 |
 | SQLBolt | 课程 | https://sqlbolt.com/ | 英 | 免费，无需登录 | — | 4h | 站点条款 | 2026-12 | 阶段 1 SQL 主线（18 课） |
 | Mode SQL Tutorial | 课程 | https://mode.com/sql-tutorial/ | 英 | 免费（需账号） | — | 6h | 站点条款 | 2026-12* | 进阶：窗口函数/CTE |
+| seaborn 教程 | 文档 | https://seaborn.pydata.org/tutorial.html | 英 | 免费 | — | 4h | BSD-3 | 2026-12* | 阶段 3 可视化 |
+| Kaggle Learn: Data Cleaning | 课程 | https://www.kaggle.com/learn/data-cleaning | 英 | 免费（需账号） | — | 3h | 平台条款 | 2026-12 | 阶段 3 EDA 配套 |
+| Kaggle Learn: Data Visualization | 课程 | https://www.kaggle.com/learn/data-visualization | 英 | 免费（需账号） | — | 4h | 平台条款 | 2026-12 | 阶段 3 可视化 |
+| Think Stats 3e | 书 | https://greenteapress.com/wp/think-stats-3e | 英 | 免费在线 | — | 10h | CC BY-NC | 2026-12* | 阶段 3 统计配套 |
+| 42-AI/bootcamp_python | 题库 | https://github.com/42-AI/bootcamp_python | 英 | 免费 | — | 按需 | NOASSERTION | 2026-12 | 阶段 1 备选练习（TeX 源，2025-02 停更） |
+| mayank953/python-ai-crash-course | 题库 | https://github.com/mayank953/python-ai-crash-course | 英 | 免费 | — | 按需 | 未标注 | 2026-12 | 阶段 1 备选练习（个人小仓库） |
 
 ## 4. 经典机器学习
 
@@ -68,8 +74,8 @@
 |---|---|---|---|---|---|---|---|---|---|
 | karpathy/nn-zero-to-hero | 课程 | https://github.com/karpathy/nn-zero-to-hero | 英 | 免费 | 建议 GPU | 20–25h（9 视频） | MIT | 2026-12（2024-08 后停更） | 阶段 5 主线；内容常青 |
 | PyTorch Tutorials | 文档 | https://pytorch.org/tutorials/ | 英/中 | 免费 | 建议 GPU | 8–12h | BSD-3 | 2026-12* | 训练循环与排错 |
-| d2l.ai / zh.d2l.ai | 书 | https://zh.d2l.ai/ | 英/中 | 免费 | 建议 GPU | 40h | 见仓库 | 2026-12（2024 停更） | 参考，不从头刷 |
-| fast.ai + fastbook | 课程 | https://course.fast.ai/ | 英 | 课程免费 / 书付费 | GPU（Colab） | 30h | 见站 | 2026-12 | 补充（自顶向下） |
+| d2l.ai / zh.d2l.ai | 书 | [中文](https://zh.d2l.ai/)；[English](https://d2l.ai/) | 英/中 | 免费 | 建议 GPU | 40h | 见仓库 | 2026-12（2024-08 停更） | 参考，不从头刷 |
+| fast.ai + fastbook | 课程 | [课程](https://course.fast.ai/)；[fastbook](https://github.com/fastai/fastbook) | 英 | 课程免费 / 书付费 | GPU（Colab） | 30h | 见站 | 2026-12 | 补充（自顶向下） |
 | CS231n | 课程 | https://cs231n.github.io/ | 英 | 免费 | — | 30h | 站点条款 | 2026-12* | 选做，看 notes 不看旧视频 |
 | AI-For-Beginners | 课程 | https://github.com/microsoft/AI-For-Beginners | 英 | 免费 | CPU | 12 周 / 24 课 | MIT | 2026-12 | 广度补充 |
 
@@ -109,8 +115,8 @@
 | mlops-zoomcamp | 课程 | https://github.com/DataTalksClub/mlops-zoomcamp | 英 | 免费 | CPU | 10 周 | **无 license 文件** | 2026-12 | 阶段 7 主线；材料别商用 |
 | Made-With-ML | 课程 | https://github.com/GokuMohandas/Made-With-ML | 英 | 免费 | CPU/GPU | 30h | MIT | 2026-12（2026-03 更新） | 参考；更新慢但可用 |
 | vLLM | 文档 | https://docs.vllm.ai/en/stable/ | 英 | 免费 | GPU | 6h | Apache-2.0 | 2026-12* | 推理服务 |
-| SGLang | 文档 | https://github.com/sgl-project/sglang | 英 | 免费 | GPU | 6h | Apache-2.0 | 2026-12* | 推理服务（高吞吐） |
-| AutoAWQ / AutoGPTQ | 工具 | https://github.com/casper-hansen/AutoAWQ | 英 | 免费 | GPU | 3h | Apache-2.0 | 2026-12* | 量化对比 |
+| SGLang | 文档 | [仓库](https://github.com/sgl-project/sglang)；[文档](https://docs.sglang.ai/) | 英 | 免费 | GPU | 6h | Apache-2.0 | 2026-12* | 推理服务（高吞吐） |
+| AutoAWQ / AutoGPTQ（含 MIT-AWQ 参考实现） | 工具 | [AutoAWQ](https://github.com/casper-hansen/AutoAWQ)；[llm-awq](https://github.com/mit-han-lab/llm-awq) | 英 | 免费 | GPU | 3h | Apache-2.0（AutoAWQ）/ MIT（llm-awq） | 2026-12* | 量化对比 |
 
 ## 9. 工具
 
@@ -140,4 +146,4 @@
 - 时间：2026-12。
 - 手段：GitHub API 拉 `pushed_at / stargazers_count / license`；对关键课程页做 HTTP 实测；本机出站网络受限，未逐页复验的标 `*`。
 - 复核：每季度跑 `python scripts/check_links.py`；CI 每周自动跑（`.github/workflows/link-check.yml`）。
-- 发现坏链/过期资源：按 [`CONTRIBUTING.md`](CONTRIBUTING.md) 开 issue 或 PR。
+- 发现坏链/过期资源：按 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 开 issue 或 PR。

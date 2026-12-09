@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        请按 `resources.md` 的资源卡填全 10 个字段。**没有核验日期和“用法”的推荐会被要求补充。**
+        请按 `docs/reference/resources.md` 的资源卡填全 10 个字段。**没有核验日期和“用法”的推荐会被要求补充。**
 
   - type: input
     id: name

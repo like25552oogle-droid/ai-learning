@@ -1,7 +1,7 @@
 # 阶段 3：数据科学工具与探索性分析（4 周）
 
 > **定位**：从"会写 Python"走到"能对一份陌生数据给出可复现、有边界的结论"。
-> **前置**：阶段 1 的 Python 与 pandas 基础、阶段 2 的 NumPy 形状与广播；能读 CSV、能写函数和循环、能用 Git 提交。
+> **前置**：阶段 1 的 Python 与 pandas 基础、阶段 2 的 NumPy 形状与矩阵直觉；能读 CSV、能写函数和循环、能用 Git 提交。广播在 3.1 现学。
 > **阶段产物**：P3-1 一份先切分后探索的 EDA 报告（含泄漏扫描、决定日志、5 个数据问题）；P3-2 一份含功效计算的 A/B 模拟实验笔记。
 
 ## 0. 怎么用这一阶段
@@ -9,7 +9,7 @@
 - 主线只有一条：A 块（NumPy/pandas 进阶）→ C 块（规范化 EDA）。B 块是给 C 块配的工具，D 块是给"数据科学"补的推断底座，两者都不单独占主线。
 - 先花 10 分钟做 §3.1 的自测；两条都会就把 A 块压到 1 周，省出的 1 周并入本阶段缓冲。
 - 补充最多开一个：C 块缺口大时开 Kaggle Learn 的 Data Cleaning，否则只查单节，不要整课并行。
-- 周节奏怎么切、卡住超过 90 分钟怎么办、什么时候允许换资源，见 [../README.md](../README.md)。
+- 周节奏怎么切、卡住超过 90 分钟怎么办、什么时候允许换资源，见 [../../README.md](../../README.md)。
 - 不要先读统计教材再回来做数据：D 块每个概念都必须在 P3-2 里跑出一个数字，才算过关。
 
 ## 1. 学习目标（能验证）
@@ -113,7 +113,7 @@
 
 - **P3-1 真实脏数据 EDA 报告**：选一份 5k 行以上、含真实缺失与混合类型的 CSV，先 split 后探索，交报告 + 决定日志 + 5 个数据问题。
 - **P3-2 A/B 与置信区间小实验**：用模拟数据设计一次带功效计算的 A/B，报差值、自助法 CI，并加一节"样本量砍半会怎样"。
-两个项目都进 Git；提交物与验收口径见 [../projects.md](../projects.md)。
+两个项目都进 Git；提交物与验收口径见 [../../projects.md](../../projects.md)。
 
 ## 6. 检查清单
 
@@ -136,14 +136,14 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kaggle Learn: Pandas | 课程 | https://www.kaggle.com/learn/pandas | 英 | 免费 | 浏览器 | 6 节 | 平台内容版权归 Kaggle | 2026-12 | A 块练习 |
-| pandas: 10 minutes to pandas | 文档 | https://pandas.pydata.org/docs/user_guide/10min.html | 英 | 免费 | 本机 CPU | 10–30 分钟速查 | BSD-3 | 2026-12 | A 块速查 |
-| seaborn tutorial | 文档 | https://seaborn.pydata.org/tutorial.html | 英 | 免费 | 本机 CPU | 3 节 | BSD-3 | 2026-12 | B 块 |
-| Kaggle Learn: Data Cleaning | 课程 | https://www.kaggle.com/learn/data-cleaning | 英 | 免费 | 浏览器 | 5 节 | 平台内容版权归 Kaggle | 2026-12 | C 块补充，选 2 节 |
-| Kaggle Learn: Data Visualization | 课程 | https://www.kaggle.com/learn/data-visualization | 英 | 免费 | 浏览器 | 7 节 | 平台内容版权归 Kaggle | 2026-12 | C 块补充，选 2 节 |
-| Think Stats 3e | 书 | https://greenteapress.com/wp/think-stats-3e/ | 英 | 免费在线，印刷付费 | 本机 CPU | 4 章 | CC BY-NC | 2026-12 | D 块主线 |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| Kaggle Learn: Pandas | 课程 | https://www.kaggle.com/learn/pandas | 6 节 | A 块练习 |
+| pandas: 10 minutes to pandas | 文档 | https://pandas.pydata.org/docs/user_guide/10min.html | 10–30 分钟速查 | A 块速查 |
+| seaborn tutorial | 文档 | https://seaborn.pydata.org/tutorial.html | 3 节 | B 块 |
+| Kaggle Learn: Data Cleaning | 课程 | https://www.kaggle.com/learn/data-cleaning | 5 节 | C 块补充，选 2 节 |
+| Kaggle Learn: Data Visualization | 课程 | https://www.kaggle.com/learn/data-visualization | 7 节 | C 块补充，选 2 节 |
+| Think Stats 3e | 书 | https://greenteapress.com/wp/think-stats-3e/ | 4 章 | D 块主线 |
 
 **本阶段不推荐**：
 

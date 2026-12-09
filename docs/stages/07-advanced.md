@@ -10,7 +10,7 @@
 - 所有产出进同一个 Git 仓库；README 必须有“从零跑通”命令，并在干净机器或新容器里验证。
 - 只上必需工具：Docker + FastAPI + SQLite + 一个面板；Prometheus/Grafana 满足 3.2 条件再上。
 - 开始前记基线：测试指标、单次延迟、模型大小、一次请求费用；没有基线就无法证明升级有效。
-- 卡住 90 分钟：记进 `progress.md`，先用最小替代方案推进。路线见 [`../README.md`](../README.md)，前置见 [`./06-llm-genai.md`](./06-llm-genai.md)，资源见 [`../resources.md`](../resources.md)。
+- 卡住 90 分钟：记进 `progress.md`，先用最小替代方案推进。路线见 [`../../README.md`](../../README.md)，前置见 [`./06-llm-genai.md`](./06-llm-genai.md)，资源见 [`../reference/resources.md`](../reference/resources.md)。
 
 ## 1. 学习目标（能验证）
 
@@ -116,7 +116,7 @@
 
 ## 5. 动手项目
 
-按顺序做，工时与验收见 [`../projects.md`](../projects.md)：
+按顺序做，工时与验收见 [`../../projects.md`](../../projects.md)：
 
 1. **P7-1 服务化（10h，必做）**：把 P4-1 或 P6-2 升级为 Docker + FastAPI + 鉴权/限流 + 日志/面板；本阶段唯一主交付。
 2. **P7-2 推理优化对比（6h，选做）**：LLM 项目做 vLLM/量化对比；非 LLM 项目做 ONNX/线程数对比。
@@ -157,13 +157,13 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-|---|---|---|---|---|---|---|---|---|---|
-| MLOps Zoomcamp | 课程 | https://github.com/DataTalksClub/mlops-zoomcamp | 英 | 免费 | 笔记本 + 云免费额度 | 6–8 周，每周 6–8h | 仓库无 license 文件，材料许可不明（只学不复制） | 2026-12 | 选读部署与监控模块；2026-12 仍活跃 |
-| Made-With-ML | 仓库 | https://github.com/GokuMohandas/Made-With-ML | 英 | 免费 | CPU 可读，跑通需 GPU/云 | 选读 10–15h | MIT | 2026-12 | 读目录、测试、CI、监控设计；更新慢非停更 |
-| vLLM 文档 | 文档 | https://docs.vllm.ai/en/stable/ | 英 | 免费 | GPU（≥16GB 显存较稳） | 4–6h | Apache-2.0 | 2026-12 | 长期在线；跑 OpenAI 兼容 server 做吞吐对比 |
-| SGLang 文档 | 文档 | https://docs.sglang.ai/ | 英 | 免费 | GPU | 3–5h | Apache-2.0 | 2026-12 | 长期在线；选做，结构化生成/前缀缓存 |
-| AWQ | 仓库 | https://github.com/mit-han-lab/llm-awq | 英 | 免费 | 读无需 GPU，跑需 GPU | 2–3h | MIT | 2026-12 | 长期在线；理解 4-bit 权重量化的取舍 |
-| learn-ai-engineering | 清单 | https://github.com/ashishps1/learn-ai-engineering | 英 | 免费 | 无 | 1–2h 浏览 | GPL-3.0 | 2026-12 | 只当索引，不当课程；最后推送 2026-02 |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| MLOps Zoomcamp | 课程 | https://github.com/DataTalksClub/mlops-zoomcamp | 6–8 周，每周 6–8h | 选读部署与监控模块；2026-12 仍活跃 |
+| Made-With-ML | 仓库 | https://github.com/GokuMohandas/Made-With-ML | 选读 10–15h | 读目录、测试、CI、监控设计；更新慢非停更 |
+| vLLM 文档 | 文档 | https://docs.vllm.ai/en/stable/ | 4–6h | 长期在线；跑 OpenAI 兼容 server 做吞吐对比 |
+| SGLang 文档 | 文档 | https://docs.sglang.ai/ | 3–5h | 长期在线；选做，结构化生成/前缀缓存 |
+| AWQ | 仓库 | https://github.com/mit-han-lab/llm-awq | 2–3h | 长期在线；理解 4-bit 权重量化的取舍 |
+| learn-ai-engineering | 清单 | https://github.com/ashishps1/learn-ai-engineering | 1–2h 浏览 | 只当索引，不当课程；最后推送 2026-02 |
 
 **本阶段不推荐**：Kubernetes/Terraform/云认证系统课（交付一个服务用不到）；从零训练或全参微调大模型（成本与目标不符，要微调走 P6-4 的 QLoRA）；“7 天成为 MLOps 工程师”类营销课（无项目、无评估）；付费可观测平台（L1 用 SQLite + Streamlit 足够）；一上来就上 Prometheus + Grafana + K8s 全家桶（先证明 L1 不够用）。

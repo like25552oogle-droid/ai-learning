@@ -14,15 +14,15 @@
 
 | 阶段 | 主题 | 时长 | 前置 | 阶段产物 |
 |---|---|---|---|---|
-| 1 | [Python 编程基础与数据素养](stages/01-python.md) | 5 周 | 无 | 命令行数据小工具 + SQL 查询 |
-| 2 | [数学直觉（线代 / 微积分 / 概率）](stages/02-math.md) | 3 周 + 按需 2 周 | 阶段 1 | 手写两层网络 + 梯度检查 |
-| 3 | [数据科学工具与探索性分析](stages/03-data-science.md) | 4 周 | 阶段 1–2 | EDA 报告 + 统计小实验 |
-| 4 | [经典机器学习与可评估的建模](stages/04-classical-ml.md) | 8 周 | 阶段 1–3 | 端到端表格 ML 项目 + 决策日志 |
-| 5 | [深度学习（可调试的训练）](stages/05-deep-learning.md) | 8 周 | 阶段 2–4 | 从零 MLP + CNN demo |
-| 6 | [LLM 与生成式 AI](stages/06-llm-genai.md) | 11 周（6A 6 + 6B 5） | 阶段 5 | 最小 GPT + RAG 评估表；或 Agent 服务 |
-| 7 | [从“能跑通”到“能交付与监控”](stages/07-advanced.md) | 6 周 + 持续 | 阶段 4 或 6 | 可访问的推理服务 + 决策日志 |
+| 1 | [Python 编程基础与数据素养](docs/stages/01-python.md) | 5 周 | 无 | 命令行数据小工具 + SQL 查询 |
+| 2 | [数学直觉（线代 / 微积分 / 概率）](docs/stages/02-math.md) | 3 周 + 按需 2 周 | 阶段 1 | 手写两层网络 + 梯度检查 |
+| 3 | [数据科学工具与探索性分析](docs/stages/03-data-science.md) | 4 周 | 阶段 1–2 | EDA 报告 + 统计小实验 |
+| 4 | [经典机器学习与可评估的建模](docs/stages/04-classical-ml.md) | 8 周 | 阶段 1–3 | 端到端表格 ML 项目 + 决策日志 |
+| 5 | [深度学习（可调试的训练）](docs/stages/05-deep-learning.md) | 8 周 | 阶段 2–4 | 从零 MLP + CNN demo |
+| 6 | [LLM 与生成式 AI](docs/stages/06-llm-genai.md) | 11 周（6A 6 + 6B 5） | 阶段 5 | 最小 GPT + RAG 评估表；或 Agent 服务 |
+| 7 | [从“能跑通”到“能交付与监控”](docs/stages/07-advanced.md) | 6 周 + 持续 | 阶段 4 或 6 | 可访问的推理服务 + 决策日志 |
 
-**合计 45 周**，约 **1200–1500 小时**（按每周 30 小时设计）。时长含每阶段 1 周缓冲与项目时间，不是“看完视频”的时间。
+**合计 45 周**（阶段 2 的“按需 2 周”另计，全做约 47 周），约 **1200–1500 小时**（按每周 30 小时设计）。时长含每阶段 1 周缓冲与项目时间，不是“看完视频”的时间。
 
 ## 三种节奏
 
@@ -31,6 +31,8 @@
 | 全量 | 所有必做 + 选做 | 1200–1500 | 10–12 个月 | 2.5–3 年 | 目标 AI 应用/LLM 工程岗 |
 | 精简 | 只做标“必做”的块 | 700–900 | 6–7 个月 | 1.5–2 年 | 先能交付，再回头补深 |
 | 在职 | 精简 + 阶段 6B 只选一个方向 | 900–1100 | — | 1.8–2.3 年 | 每周 8–10 小时 |
+
+精简模式不是均匀压缩：阶段 4 压到 6 周、阶段 5 压到 6 周、阶段 6 只做 6A 并压到 5 周，其余阶段按各阶段「时间预算」里的精简口径执行。
 
 判断标准只有一个：**每周能稳定投入多少小时**。低于每周 6 小时，建议先只走阶段 1–4（数据/ML 方向），不要开 LLM 阶段。
 
@@ -82,13 +84,13 @@
 - 一个资源看到 80% 就够，剩余 20% 等用到再回看，不要“刷完”。
 - 同一主题同时打开的教程不超过 3 个（主线 + 官方文档 + 一个视频）。
 - **换课条件**（满足任一就换）：连续 2 天看不懂且没有替代解释；材料 2 年未更新且示例跑不通；讲的内容与本周验收标准无关。
-- 选课标准见 [`resources.md`](resources.md) 开头的“选课五问”。
+- 选课标准见 [`docs/reference/resources.md`](docs/reference/resources.md) 开头的“选课五问”。
 
 ### 5. 记录
 
 - 状态只在 [`progress.md`](progress.md) 维护，README 与阶段文件不写状态。
 - 项目卡片在 [`projects.md`](projects.md)，每个项目有工时、验收数字和常见坑。
-- 资源主表在 [`resources.md`](resources.md)，每条带类型、费用、硬件、许可与核验日。
+- 资源主表在 [`docs/reference/resources.md`](docs/reference/resources.md)，每条带类型、费用、硬件、许可与核验日。
 
 ## 开始之前（半天）
 
@@ -103,27 +105,30 @@
 ```
 .
 ├── README.md               # 本文件：路线总览与使用规则
-├── stages/                 # 7 个阶段文件
-│   ├── 01-python.md
-│   ├── 02-math.md
-│   ├── 03-data-science.md
-│   ├── 04-classical-ml.md
-│   ├── 05-deep-learning.md
-│   ├── 06-llm-genai.md
-│   └── 07-advanced.md
+├── docs/
+│   ├── stages/             # 7 个阶段文件
+│   │   ├── 01-python.md
+│   │   ├── 02-math.md
+│   │   ├── 03-data-science.md
+│   │   ├── 04-classical-ml.md
+│   │   ├── 05-deep-learning.md
+│   │   ├── 06-llm-genai.md
+│   │   └── 07-advanced.md
+│   └── reference/
+│       └── resources.md    # 资源主表：课程/书/仓库/清单 + 全字段 + 核验日
 ├── projects.md             # 项目库：20 个项目卡（含选做）
-├── resources.md            # 资源主表：课程/书/仓库/清单 + 核验日
 ├── progress.md             # 唯一的进度与状态来源
 ├── CONTRIBUTING.md         # 贡献规则与资源卡字段
 ├── CODE_OF_CONDUCT.md      # 行为准则
-├── scripts/check_links.py  # 本地链接检查（CI 同款）
+├── scripts/check_links.py  # 本地/外链检查 + 资源表登记校验（CI 同款）
 └── .github/                # Issue/PR 模板、链接检查工作流
 ```
 
 ## 维护与核验
 
-- 资源表每条都有“核验”列（最近一次确认可用的月份）。**没有核验日的资源不算数。**
-- 每季度跑一次 `python scripts/check_links.py`，坏链开 issue；CI 每周自动跑。
+- `docs/reference/resources.md` 每条资源都有“核验”列（最近一次确认可用的月份）。**没有核验日的资源不算数。**
+- 每季度跑一次 `python scripts/check_links.py`（外链 + 本地链接 + 资源表登记），坏链开 issue；CI 每周自动跑。
+- 阶段表只列“资源/类型/链接/工作量/用法”，语言、费用、硬件、许可、核验以 `docs/reference/resources.md` 为准；阶段表资源必须登记主表，CI 用 `--strict-resources` 强制执行。
 - CI 里 404 才算失败；403/429 与反爬站点（如 Kaggle）只报警告，看到警告请用浏览器点一次确认。
 - 概念类资源（数学、算法、教材）看“是否过时”；工具类资源（框架、平台、云服务）看“最近 12 个月”。两套标准，不混用。
 - 贡献流程见 [`CONTRIBUTING.md`](CONTRIBUTING.md)；参与即表示同意 [行为准则](CODE_OF_CONDUCT.md)。
@@ -134,5 +139,9 @@
 
 ## 版本
 
+- **v2.4（2026-12）**：目录重构——阶段文件移入 `docs/stages/`，资源主表移入 `docs/reference/resources.md`；阶段表资源列按 v2.3 规范瘦身为 5 列；修正 03/04 前置表述、06 补 6B 选择规则、P6-3 补注入验收、资源表 5 处双链接改 Markdown 链接、全仓库补末尾换行；`check_links.py` 主表路径与全部相对链接同步更新。
+- **v2.3（2026-12）**：阶段表资源列瘦身为“资源/类型/链接/工作量/用法”，语言、费用、硬件、许可、核验以 `docs/reference/resources.md` 为唯一来源；`check_links.py` 增加 `--strict-resources`（CI 启用），阶段表资源未登记主表即失败。
+- **v2.2（2026-12）**：`check_links.py` 增加资源表一致性校验——阶段表与主表的“核验”月份不一致直接失败，阶段表新资源未登记主表报警告；补登 42-AI、mayank953、seaborn、Kaggle Data Cleaning/Visualization、Think Stats 6 条资源；d2l/fastbook/SGLang/AWQ/3B1B 的深链并入主表单元格，消除重复行。
+- **v2.1（2026-12）**：修正 MOOC 资源表“8 模块”与正文“模块 8 建设中”的矛盾；总时长注明阶段 2 按需块另计；阶段 7 补超时/重试/降级/回滚三项检查与对应项目验收；删去星数等易腐烂数字。
 - **v2.0（2026-12）**：重排时长与阶段划分；阶段 6 拆为 6A/6B；合并三处重复内容；修正 8 处事实错误；资源表改为“资源卡 + 核验日”；新增链接检查与贡献规范。
 - v1.0（2026-11）：初版。

@@ -10,7 +10,7 @@
 2. **补充只留一个**：`d2l.ai` 当字典（卡住时查对应章节），`fastbook` 前 4 课当"先看到结果"的正反馈，都不从头读到尾。
 3. **先跑通再理解**：每块先让脚本跑出数字（loss、准确率、延迟），再回头补公式；没有数字的"学会了"不算。
 4. **本阶段不碰 GPT**：`nn-zero-to-hero` 后三集（GPT 从零、tokenizer、GPT-2 复现）**选看，归 6A**，避免与阶段 6 重复。
-5. **周节奏**：按 [README](../README.md) 的"每周怎么过"执行；状态只写 `progress.md`，不写进本文件。
+5. **周节奏**：按 [README](../../README.md) 的"每周怎么过"执行；状态只写 `progress.md`，不写进本文件。
 
 ## 1. 学习目标（能验证）
 
@@ -110,7 +110,7 @@
 - **P5-2（必做，配合 3.3–3.4）**：CIFAR-10 子集 CNN，显式训练循环，附 Gradio Demo 与推理成本表。
 - **P5-3（选做，归 6A）**：GPT 复现不在本阶段做，见 [06-llm-genai.md](./06-llm-genai.md) 的 6A 部分。
 
-项目卡（工时、验收数字、常见坑）见 [projects.md](../projects.md)。
+项目卡（工时、验收数字、常见坑）见 [projects.md](../../projects.md)。
 
 ## 6. 检查清单
 
@@ -134,14 +134,14 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-|---|---|---|---|---|---|---|---|---|---|
-| karpathy/nn-zero-to-hero | 视频+代码 | [链接](https://github.com/karpathy/nn-zero-to-hero) | 英 | 免费 | CPU 可跑，后段 GPU 更快 | 9 个视频，约 20–25h | MIT | 2026-12 | 主线 3.1–3.2（2024-08 后停更，内容常青） |
-| PyTorch Learn the Basics | 官方教程 | [链接](https://pytorch.org/tutorials/beginner/basics/intro.html) | 英 | 免费 | CPU | 8–12h | BSD-3-Clause | 2026-12 | 主线 3.3 的训练循环模板 |
-| d2l.ai | 在线教材 | [链接](https://d2l.ai/) | 中/英 | 免费 | GPU 可选 | 按需查阅，Basics 1–8 约 20h | CC BY-SA 4.0 | 2026-12 | 字典：卷积、序列、优化器（en 2024-08 / zh 2024-07 后未更新） |
-| fastai/fastbook | 教材+notebook | [链接](https://github.com/fastai/fastbook) | 英 | 免费 | 单卡 GPU 更好 | 前 4 课约 10h | GPL-3.0（代码） | 2026-12 | 补充：自顶向下找感觉（2026-10 仍更新） |
-| microsoft/AI-For-Beginners | 课程 | [链接](https://github.com/microsoft/AI-For-Beginners) | 多语 | 免费 | CPU | 24 课 / 12 周，选读约 8h | MIT | 2026-12 | 广度查漏，不替代主线 |
-| Stanford CS231n 笔记 | 课程笔记 | [链接](https://cs231n.github.io/) | 英 | 免费 | 无 | 6–10h 选读 | 见站点 | 2026-12 | 选做 3.6 的诊断清单 |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| karpathy/nn-zero-to-hero | 视频+代码 | [链接](https://github.com/karpathy/nn-zero-to-hero) | 9 个视频，约 20–25h | 主线 3.1–3.2（2024-08 后停更，内容常青） |
+| PyTorch Learn the Basics | 官方教程 | [链接](https://pytorch.org/tutorials/beginner/basics/intro.html) | 8–12h | 主线 3.3 的训练循环模板 |
+| d2l.ai | 在线教材 | [链接](https://d2l.ai/) | 按需查阅，Basics 1–8 约 20h | 字典：卷积、序列、优化器（en 2024-08 / zh 2024-07 后未更新） |
+| fastai/fastbook | 教材+notebook | [链接](https://github.com/fastai/fastbook) | 前 4 课约 10h | 补充：自顶向下找感觉（2026-10 仍更新） |
+| microsoft/AI-For-Beginners | 课程 | [链接](https://github.com/microsoft/AI-For-Beginners) | 24 课 / 12 周，选读约 8h | 广度查漏，不替代主线 |
+| Stanford CS231n 笔记 | 课程笔记 | [链接](https://cs231n.github.io/) | 6–10h 选读 | 选做 3.6 的诊断清单 |
 
 **本阶段不推荐**：
 - 只教 `model.fit()` 或一键封装的"几小时入门"教程：出问题时没有可观测状态，与 3.3 的目标相反。

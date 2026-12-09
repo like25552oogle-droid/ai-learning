@@ -7,7 +7,7 @@ body:
     id: location
     attributes:
       label: 位置
-      description: 文件 + 小节，例：stages/04-classical-ml.md §3.2
+      description: 文件 + 小节，例：docs/stages/04-classical-ml.md §3.2
     validations:
       required: true
 

@@ -1,7 +1,7 @@
 # 阶段 4：经典机器学习与可评估的建模（8 周）
 
 > **定位**：把"能训练模型"变成"能判断模型可不可信、错在哪里、值不值得上线"。
-> **前置**：阶段 3 的规范化 EDA 与统计最小集（会切分、会读 CI）；阶段 2 的脚本化、虚拟环境与 Git。
+> **前置**：阶段 3 的规范化 EDA 与统计最小集（会切分、会读 CI）；阶段 1 的脚本化、虚拟环境与 Git。
 > **阶段产物**：P4-1 一个无泄漏 Pipeline 的端到端表格 ML 项目（含概率校准、阈值选择、错误分析、成本估算与决策日志）；P4-2 一个可复现的模型对比实验台（选做）。
 
 ## 0. 怎么用这一阶段
@@ -10,7 +10,7 @@
 - 补充最多开一个：microsoft/ML-For-Beginners 2026-12 仍在更新（26 课 / 12 周），只挑 6 课补缺口，不许与 MOOC 并列成"两条主线"。
 - B 块的四个补丁主题不是四门课，是四件必须能讲清机制的事：特征工程、概率校准、不平衡处理、时间序列切分。
 - 项目从第 1 周就开始攒：每学完一个模块，就往 P4-1 里补一次实验记录，别留到最后一周补。
-- 周节奏、90 分钟卡住规则、何时允许换资源，见 [../README.md](../README.md)。
+- 周节奏、90 分钟卡住规则、何时允许换资源，见 [../../README.md](../../README.md)。
 
 ## 1. 学习目标（能验证）
 
@@ -116,7 +116,7 @@
 
 - **P4-1 端到端表格 ML**：无泄漏 Pipeline、≥3 个基线、概率校准与阈值选择、错误分析、成本估算，产出仓库 + 一页纸报告。
 - **P4-2 模型对比实验台（选做）**：固定切分 + 3 个模型族 + 小网格 + 学习曲线，产出可复现对比表与结论。
-提交物与验收口径见 [../projects.md](../projects.md)；数据与工具在 [../resources.md](../resources.md) 主表里查；上游的 EDA 训练见 [./03-data-science.md](./03-data-science.md)，下一阶段见 [./05-deep-learning.md](./05-deep-learning.md)。
+提交物与验收口径见 [../../projects.md](../../projects.md)；数据与工具在 [../reference/resources.md](../reference/resources.md) 主表里查；上游的 EDA 训练见 [./03-data-science.md](./03-data-science.md)，下一阶段见 [./05-deep-learning.md](./05-deep-learning.md)。
 
 ## 6. 检查清单
 
@@ -140,14 +140,14 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| INRIA scikit-learn MOOC | 课程 | https://inria.github.io/scikit-learn-mooc/ | 英 | 免费 | 本机 CPU | 模块 1–7 | CC-BY | 2026-12 | 主线，8 模块按序做（quiz 在 fun-mooc） |
-| microsoft/ML-For-Beginners | 课程 | https://github.com/microsoft/ML-For-Beginners | 英 | 免费 | 本机 CPU | 26 课 / 12 周，选 6 课 | MIT | 2026-12 | 补充，只查漏补缺（该仓库 2026-12 仍在更新） |
-| scikit-learn 文档（User Guide 与 Common pitfalls） | 文档 | https://scikit-learn.org/stable/user_guide.html | 英 | 免费 | 本机 CPU | 按需查章 | BSD-3 | 2026-12 | B 块主线 + 项目自查 |
-| handson-ml3 | 书 | https://github.com/ageron/handson-ml3 | 英 | notebook 免费，书付费 | 建议有 GPU（非必须） | 选 3 章 | 代码 Apache-2.0 | 2026-12 | 选做，补算法直觉 |
-| 李航《统计学习方法》+ AiPy 实现 | 书 | https://github.com/aialgorithm/AiPy | 中 | 书付费，代码免费 | 本机 CPU | 选 4 章 | 见仓库 | 2026-12 | 选做，原理补课；代码 MIT，2023-08 停更，经典但代码旧 |
-| 0voice 1000Projects | 清单 | https://github.com/0voice/awesome-2026-AI-Machine-Learning-1000Projects | 中 | 免费 | 本机 CPU | 浏览 | 无 license | 2026-12 | 只当项目灵感；279 星，2026-03 后无更新 |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| INRIA scikit-learn MOOC | 课程 | https://inria.github.io/scikit-learn-mooc/ | 模块 1–7 | 主线，8 模块按序做（quiz 在 fun-mooc） |
+| microsoft/ML-For-Beginners | 课程 | https://github.com/microsoft/ML-For-Beginners | 26 课 / 12 周，选 6 课 | 补充，只查漏补缺（该仓库 2026-12 仍在更新） |
+| scikit-learn 文档（User Guide 与 Common pitfalls） | 文档 | https://scikit-learn.org/stable/user_guide.html | 按需查章 | B 块主线 + 项目自查 |
+| handson-ml3 | 书 | https://github.com/ageron/handson-ml3 | 选 3 章 | 选做，补算法直觉 |
+| 李航《统计学习方法》+ AiPy 实现 | 书 | https://github.com/aialgorithm/AiPy | 选 4 章 | 选做，原理补课；代码 MIT，2023-08 停更，经典但代码旧 |
+| 0voice 1000Projects | 清单 | https://github.com/0voice/awesome-2026-AI-Machine-Learning-1000Projects | 浏览 | 只当项目灵感；279 星，2026-03 后无更新 |
 
 **本阶段不推荐**：
 

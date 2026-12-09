@@ -8,7 +8,7 @@
 
 1. **主线是"视频 + 本文件的 NumPy 练习"**：3B1B 两套只当直觉入口，代码必须自己写；要深挖就查 mml-book 对应章，不要通读。
 2. **只学六个概念**：形状、矩阵乘法、梯度、链式法则、期望与方差、贝叶斯公式。特征分解、MLE/KL、矩阵微积分、优化理论进 3.4，用到再学。
-3. **周节奏照 [README](../README.md) 第 2 节**：周一写 3 条验收标准，周五把实验整理成可重跑 notebook，周日写 3 行复盘。
+3. **周节奏照 [README](../../README.md) 第 2 节**：周一写 3 条验收标准，周五把实验整理成可重跑 notebook，周日写 3 行复盘。
 4. **每个概念配 5–15 行 NumPy**：看懂视频只是入场券，不写代码就等于没学。
 5. **卡住 90 分钟就记录跳过**，阶段 4/5 遇到具体障碍再回 3.4 补。本阶段的 NumPy 只到"线代在这里长什么样"（`shape` / `ndim` / `@` / `np.linalg`），广播与向量化性能留给阶段 3。
 
@@ -83,7 +83,7 @@
 - **P2-1 手写两层网络 + 数值梯度检查**：纯 NumPy 的 `forward` / `backward`，ReLU + MSE，梯度检查相对误差 < 1e-4，本阶段核心产物。
 - **P2-2 PCA 从零实现（选做）**：特征分解版与 `np.linalg.svd` 版对照，重构误差 < 1%。
 
-项目卡（工时、验收数字、常见坑）见 [projects.md](../projects.md)。
+项目卡（工时、验收数字、常见坑）见 [projects.md](../../projects.md)。
 
 ## 6. 检查清单
 
@@ -107,16 +107,16 @@
 
 ## 8. 资源
 
-| 资源 | 类型 | 链接 | 语言 | 费用 | 硬件 | 工作量 | 许可 | 核验 | 用法 |
-|---|---|---|---|---|---|---|---|---|---|
-| 3Blue1Brown《线性代数的本质》 | 视频 | https://www.3blue1brown.com/topics/linear-algebra | 中英字幕 | 免费 | 无 | 约 3h | 未标注开放许可 | 2026-12 | 主线，看到特征值与特征向量；点积/叉积可跳 |
-| 3Blue1Brown《微积分的本质》 | 视频 | https://www.3blue1brown.com/topics/calculus | 中英字幕 | 免费 | 无 | 约 3h | 未标注开放许可 | 2026-12 | 主线，导数与链式法则几集；梯度看多元微积分系列 |
-| Mathematics for Machine Learning | 教材（免费 PDF） | https://mml-book.github.io/ | 英文 | 免费 PDF | 无 | 按需 | 版权归作者与出版社 | 2026-12 | 字典，第 2/5/6/7/10 章按需查 |
-| Interactive Linear Algebra（Georgia Tech） | 交互教材 | https://textbooks.math.gatech.edu/ila/ | 英文 | 免费 | 无 | 8–10h | 未标注 | 2026-12 | 补充，只看线性变换与特征值两章 |
-| 可汗学院 线代 / 统计 | 视频课 | https://www.khanacademy.org/math/linear-algebra | 英文为准（中文不全） | 免费 | 无 | 按需 | 见站点条款 | 2026-12 | 只补概念，以英文版为准 |
-| jonkrohn/ML-foundations | 习题册（notebook 仓库） | https://github.com/jonkrohn/ML-foundations | 英文 | 免费 | 无 | 按需 | MIT | 2026-12 | 最后推送 2024-11；依赖较旧，报错先查 PyTorch 版本 |
+| 资源 | 类型 | 链接 | 工作量 | 用法 |
+|---|---|---|---|---|
+| 3Blue1Brown《线性代数的本质》 | 视频 | https://www.3blue1brown.com/topics/linear-algebra | 约 3h | 主线，看到特征值与特征向量；点积/叉积可跳 |
+| 3Blue1Brown《微积分的本质》 | 视频 | https://www.3blue1brown.com/topics/calculus | 约 3h | 主线，导数与链式法则几集；梯度看多元微积分系列 |
+| Mathematics for Machine Learning | 教材（免费 PDF） | https://mml-book.github.io/ | 按需 | 字典，第 2/5/6/7/10 章按需查 |
+| Interactive Linear Algebra（Georgia Tech） | 交互教材 | https://textbooks.math.gatech.edu/ila/ | 8–10h | 补充，只看线性变换与特征值两章 |
+| 可汗学院 线代 / 统计 | 视频课 | https://www.khanacademy.org/math/linear-algebra | 按需 | 只补概念，以英文版为准 |
+| jonkrohn/ML-foundations | 习题册（notebook 仓库） | https://github.com/jonkrohn/ML-foundations | 按需 | 最后推送 2024-11；依赖较旧，报错先查 PyTorch 版本 |
 
-完整资源卡与核验规则见 [resources.md](../resources.md)。
+完整资源卡与核验规则见 [resources.md](../reference/resources.md)。
 
 **本阶段不推荐**：
 - `microsoft/ML-For-Beginners`：定位是经典机器学习入门课，不是数学基础，放这里会让人误以为现在就要建模。
