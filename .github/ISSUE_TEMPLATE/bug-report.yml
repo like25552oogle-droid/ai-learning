@@ -1,0 +1,50 @@
+name: 问题反馈
+description: 报告错误、过期信息、失效链接或结构问题
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      description: 文件 + 小节，例：stages/04-classical-ml.md §3.2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 事实错误（日期/数字/结论）
+        - 失效链接
+        - 资源不适用/质量差
+        - 阶段结构或前置关系有问题
+        - 时长/工作量不合理
+        - 错别字或表达
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 现在写的是什么
+      description: 引原文，不要转述
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 应该是什么
+      description: 给出正确版本，最好附出处
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 链接、命令输出、截图；没有证据也请说明你是怎么发现的
+    validations:
+      required: true

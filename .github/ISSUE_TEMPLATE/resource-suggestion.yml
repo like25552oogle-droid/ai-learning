@@ -1,0 +1,106 @@
+name: 资源建议
+description: 推荐一门课程、一本书、一个仓库或一个工具
+title: "[资源] "
+labels: ["resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请按 `resources.md` 的资源卡填全 10 个字段。**没有核验日期和“用法”的推荐会被要求补充。**
+
+  - type: input
+    id: name
+    attributes:
+      label: 名称
+      description: 与资源表一致
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: 链接
+      description: 必须能直接打开
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型
+      options:
+        - 课程（有视频/作业/评估）
+        - 书
+        - 仓库（代码/notebook）
+        - 清单（路线图/目录）
+        - 工具/文档
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: 语言
+      placeholder: 中文 / 英文 / 中英双语
+    validations:
+      required: true
+
+  - type: input
+    id: cost
+    attributes:
+      label: 费用
+      placeholder: 免费 / 付费 / 免费但有 API 成本
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: 硬件要求
+      placeholder: CPU 即可 / 需要 GPU（显存下限）/ 需要账号
+    validations:
+      required: true
+
+  - type: input
+    id: workload
+    attributes:
+      label: 工作量
+      placeholder: 例：8–12 小时 / 8 周 / 约 400 页
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: 许可
+      placeholder: MIT / Apache-2.0 / CC-BY-4.0 / 无 license
+    validations:
+      required: true
+
+  - type: input
+    id: verified
+    attributes:
+      label: 核验月份
+      placeholder: 例：2026-12（你实际确认可用的月份）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: usage
+    attributes:
+      label: 建议用法
+      options:
+        - 当主线
+        - 当补充
+        - 当参考/字典
+        - 当灵感（只看结构）
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据与对比
+      description: 你上过/跑过什么？和现有主线相比好在哪、差在哪？有截图或链接更好。
+    validations:
+      required: true
